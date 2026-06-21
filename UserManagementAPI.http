@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:5000
+@token = techhive-api-token
+
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Maria Ionescu",
+  "email": "maria.ionescu@example.com",
+  "department": "Finance"
+}
+
+###
+
+PUT {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Emma Carter",
+  "email": "emma.carter@example.com",
+  "department": "Cybersecurity"
+}
+
+###
+
+DELETE {{baseUrl}}/api/users/2
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/users
+Authorization: Bearer invalid-token
+Accept: application/json
+
+###
+
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalid-email",
+  "department": ""
+}
+
+###
+
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Duplicate User",
+  "email": "emma.carter@example.com",
+  "department": "Finance"
+}
+
+###
+
+GET {{baseUrl}}/api/users/999
+Authorization: Bearer {{token}}
+Accept: application/json
